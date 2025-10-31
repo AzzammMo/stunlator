@@ -203,8 +203,6 @@ public function heatmap($batch_code)
     ]);
 }
 
-
-
     /**
      * Ekspor CSV berdasarkan batch_code
      */

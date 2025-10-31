@@ -12,15 +12,16 @@
             <i class="fa-solid fa-baby fa-10x text-blue-400"></i>
         </div>
 
-        {{-- Header Section --}}
+         {{-- Header Section --}}
         <div class="flex flex-col items-center text-center mb-8">
             <div class="bg-blue-100 p-4 rounded-full mb-4 shadow-md">
                 <i class="fa-solid fa-baby text-blue-600 text-5xl"></i>
             </div>
-            <h1 class="text-3xl font-extrabold text-blue-700">Input Data Gizi</h1>
-            <p class="text-gray-500 mt-2 max-w-2xl">
-                Silakan masukkan data gizi anak untuk setiap kabupaten/kota di Kalimantan Tengah.
-                Data yang sudah dimasukkan akan otomatis tersimpan di perangkat hingga direset.
+            <h1 class="text-3xl font-extrabold text-blue-700">STUNLATOR Web</h1>
+            <h2 class="text-xl font-semibold text-blue-600 mt-1">Sistem Pendataan & Kalkulasi Stunting Provinsi Kalimantan Tengah</h2>
+            <p class="text-gray-500 mt-3 max-w-2xl">
+                Silakan masukkan data gizi anak per kabupaten/kota. Data yang dimasukkan akan otomatis tersimpan hingga direset.
+                Gunakan form ini untuk memonitor target stunting, prelakteal, ASI eksklusif, MP-ASI, dan pemantauan gizi anak.
             </p>
         </div>
 
