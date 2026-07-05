@@ -11,12 +11,12 @@
         <div class="flex flex-col items-center text-center mb-8">
             <h1 class="text-3xl md:text-4xl font-extrabold text-blue-700 flex items-center justify-center gap-3">
                 <i class="fa-solid fa-clock-rotate-left animate-spin-slow text-blue-600"></i>
-                Riwayat Input Data Gizi Kalimantan Tengah
+                Riwayat Input Data Gizi 
             </h1>
             <p class="text-gray-500 mt-2">Berikut riwayat batch data yang pernah diinputkan</p>
         </div>
 
-        {{-- Input pencarian batch --}}
+        {{-- Pencarian batch --}}
         <div class="flex justify-between items-center mb-6 flex-col md:flex-row gap-3">
             <input type="text" id="searchBatch" 
                    placeholder="🔍 Cari berdasarkan kode batch..." 
@@ -33,6 +33,8 @@
             @php
                 $batchInputs = collect($batchInputs);
                 $first = $batchInputs->first();
+                // Ambil nama provinsi dari salah satu regency
+                $provinceName = $first->regency->province->name ?? 'Tidak diketahui';
             @endphp
 
             <div class="batch-card bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl p-6 mb-8 shadow-md transition hover:shadow-lg hover:-translate-y-1 duration-300"
@@ -51,6 +53,10 @@
                             Batch Code: <span class="font-mono text-blue-700">{{ $batchCode }}</span>
                         </p>
                         <p class="text-gray-500 text-sm flex items-center gap-2 mt-1">
+                            <i class="fa-solid fa-map-marker-alt text-gray-400"></i>
+                            Provinsi: <span class="font-semibold text-blue-700">{{ $provinceName }}</span>
+                        </p>
+                        <p class="text-gray-500 text-sm flex items-center gap-2 mt-1">
                             <i class="fa-solid fa-database text-gray-400"></i>
                             Jumlah Data: <span class="font-semibold text-blue-700">{{ $batchInputs->count() }}</span>
                         </p>
@@ -63,10 +69,6 @@
                         <a href="{{ route('input.exportCsv', ['batch_code' => $batchCode]) }}" 
                            class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition flex items-center gap-2 shadow-sm">
                             <i class="fa-solid fa-file-csv"></i> Simpan CSV
-                        </a>
-                        <a href="{{ route('input.heatmap', ['batch_code' => $batchCode]) }}" 
-                           class="bg-yellow-400 text-black px-4 py-2 rounded-md hover:bg-yellow-500 transition flex items-center gap-2 shadow-sm">
-                            <i class="fa-solid fa-map-location-dot"></i> Heatmap
                         </a>
                         <form action="{{ route('input.destroyBatch', ['batch_code' => $batchCode]) }}" method="POST" class="inline-block deleteBatchForm">
                             @csrf
@@ -139,48 +141,43 @@
             </div>
         @endforelse
 
-    {{-- Pagination --}}
-    @if ($batches->hasPages())
-        <div class="flex flex-col items-center mt-10 space-y-3">
-            {{-- Info jumlah data --}}
-            <p class="text-gray-600 text-sm">
-                Menampilkan <span class="font-semibold text-blue-700">{{ $batches->firstItem() }}</span> 
-                hingga <span class="font-semibold text-blue-700">{{ $batches->lastItem() }}</span> 
-                dari <span class="font-semibold text-blue-700">{{ $batches->total() }}</span> total data
-            </p>
+        {{-- Pagination --}}
+        @if ($batches->hasPages())
+            <div class="flex flex-col items-center mt-10 space-y-3">
+                <p class="text-gray-600 text-sm">
+                    Menampilkan <span class="font-semibold text-blue-700">{{ $batches->firstItem() }}</span> 
+                    hingga <span class="font-semibold text-blue-700">{{ $batches->lastItem() }}</span> 
+                    dari <span class="font-semibold text-blue-700">{{ $batches->total() }}</span> total data
+                </p>
 
-            <div class="inline-flex items-center space-x-1">
-                {{-- Tombol Previous --}}
-                @if ($batches->onFirstPage())
-                    <span class="px-3 py-1 rounded-md bg-gray-200 text-gray-500 cursor-not-allowed">←</span>
-                @else
-                    <a href="{{ $batches->previousPageUrl() }}" class="px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700">←</a>
-                @endif
-
-                @foreach ($batches->getUrlRange(1, $batches->lastPage()) as $page => $url)
-                    @if ($page == $batches->currentPage())
-                        <span class="px-3 py-1 rounded-md bg-blue-700 text-white font-semibold">{{ $page }}</span>
+                <div class="inline-flex items-center space-x-1">
+                    @if ($batches->onFirstPage())
+                        <span class="px-3 py-1 rounded-md bg-gray-200 text-gray-500 cursor-not-allowed">←</span>
                     @else
-                        <a href="{{ $url }}" class="px-3 py-1 rounded-md bg-blue-100 text-blue-700 hover:bg-blue-200">{{ $page }}</a>
+                        <a href="{{ $batches->previousPageUrl() }}" class="px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700">←</a>
                     @endif
-                @endforeach
 
-                {{-- Tombol Next --}}
-                @if ($batches->hasMorePages())
-                    <a href="{{ $batches->nextPageUrl() }}" class="px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700">→</a>
-                @else
-                    <span class="px-3 py-1 rounded-md bg-gray-200 text-gray-500 cursor-not-allowed">→</span>
-                @endif
+                    @foreach ($batches->getUrlRange(1, $batches->lastPage()) as $page => $url)
+                        @if ($page == $batches->currentPage())
+                            <span class="px-3 py-1 rounded-md bg-blue-700 text-white font-semibold">{{ $page }}</span>
+                        @else
+                            <a href="{{ $url }}" class="px-3 py-1 rounded-md bg-blue-100 text-blue-700 hover:bg-blue-200">{{ $page }}</a>
+                        @endif
+                    @endforeach
+
+                    @if ($batches->hasMorePages())
+                        <a href="{{ $batches->nextPageUrl() }}" class="px-3 py-1 rounded-md bg-blue-600 text-white hover:bg-blue-700">→</a>
+                    @else
+                        <span class="px-3 py-1 rounded-md bg-gray-200 text-gray-500 cursor-not-allowed">→</span>
+                    @endif
+                </div>
             </div>
-        </div>
-    @endif
-
-
+        @endif
     </div>
 </div>
 
 <script>
-// Toggle tabel
+// Toggle tabel batch
 document.querySelectorAll('.toggleTable').forEach(btn => {
     btn.addEventListener('click', function() {
         const batch = this.dataset.batch;
@@ -211,7 +208,7 @@ document.querySelectorAll('.deleteBatchBtn').forEach(btn => {
     });
 });
 
-// Filter hanya berdasarkan kode batch
+// Filter batch berdasarkan kode
 document.getElementById('searchBatch').addEventListener('input', function() {
     const query = this.value.toLowerCase().trim();
     document.querySelectorAll('.batch-card').forEach(card => {
@@ -220,7 +217,7 @@ document.getElementById('searchBatch').addEventListener('input', function() {
     });
 });
 
-// Waktu lokal user
+// Format waktu lokal user
 document.querySelectorAll('.local-time').forEach(el => {
     const time = new Date(el.dataset.time);
     el.textContent = time.toLocaleString(undefined, {

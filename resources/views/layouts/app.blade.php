@@ -21,13 +21,9 @@
             </h1>
 
             <nav class="flex space-x-4 border-l border-white/30 pl-4">
-                <a href="{{ route('input.index') }}" 
+                <a href="{{ route('input.index') }}"
                    class="px-3 py-2 rounded-md font-medium hover:bg-blue-600 transition {{ request()->routeIs('input.index') ? 'bg-blue-900' : '' }}">
                    <i class="fa-solid fa-database mr-1"></i> Input Data
-                </a>
-                <a href="{{ route('input.riwayat') }}" 
-                   class="px-3 py-2 rounded-md font-medium hover:bg-blue-600 transition {{ request()->routeIs('input.riwayat') ? 'bg-blue-900' : '' }}">
-                   <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat
                 </a>
             </nav>
         </div>
@@ -48,7 +44,7 @@
                 </span>
             </div>
             <p class="text-slate-300 text-xs">
-                Sistem Pendataan & Kalkulasi Stunting Provinsi Kalimantan Tengah
+                Sistem Pendataan & Kalkulasi Stunting di Indonesia
             </p>
             <p class="text-slate-400 text-[11px] mt-1">
                 © {{ date('Y') }} STUNLATOR

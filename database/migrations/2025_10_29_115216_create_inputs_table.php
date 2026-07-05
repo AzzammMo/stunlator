@@ -10,34 +10,55 @@ return new class extends Migration
     {
         Schema::create('inputs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('regency_id')->constrained('regencies')->onDelete('cascade');
 
-            // inputan manual
+            // Data wilayah
+            $table->year('tahun');
+            $table->foreignId('province_id')
+                  ->constrained('provinces')
+                  ->cascadeOnDelete();
+            $table->foreignId('regency_id')
+                  ->constrained('regencies')
+                  ->cascadeOnDelete();
+
+            // Capaian indikator (%)
             $table->float('stunting')->nullable();
+            $table->float('imd')->nullable();
+            $table->float('kolostrum')->nullable();
             $table->float('prelakteal')->nullable();
             $table->float('asi_eksklusif')->nullable();
             $table->float('mp_asi')->nullable();
             $table->float('pemantauan')->nullable();
 
-            // target
-            $table->float('target_stunting')->nullable();
-            $table->float('target_prelakteal')->nullable();
-            $table->float('target_asi')->nullable();
-            $table->float('target_mp_asi')->nullable();
-            $table->float('target_pemantauan')->nullable();
+            // Skor indikator (hasil perhitungan otomatis)
+            $table->unsignedTinyInteger('skor_stunting')->nullable();
+            $table->unsignedTinyInteger('skor_imd')->nullable();
+            $table->unsignedTinyInteger('skor_kolostrum')->nullable();
+            $table->unsignedTinyInteger('skor_prelakteal')->nullable();
+            $table->unsignedTinyInteger('skor_asi')->nullable();
+            $table->unsignedTinyInteger('skor_mp_asi')->nullable();
+            $table->unsignedTinyInteger('skor_pemantauan')->nullable();
 
-            // hasil logic (skor)
-            $table->float('skor_stunting')->nullable();
-            $table->float('skor_prelakteal')->nullable();
-            $table->float('skor_asi')->nullable();
-            $table->float('skor_mp_asi')->nullable();
-            $table->float('skor_pemantauan')->nullable();
+            // Status indikator (hasil perhitungan otomatis)
+            $table->enum('status_stunting', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_imd', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_kolostrum', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_prelakteal', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_asi', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_mp_asi', ['Tercapai', 'Belum Tercapai'])->nullable();
+            $table->enum('status_pemantauan', ['Tercapai', 'Belum Tercapai'])->nullable();
 
-            // total & kategori
-            $table->float('skor_total')->nullable();
-            $table->string('kategori_prioritas')->nullable();
+            // Hasil akhir
+            $table->unsignedTinyInteger('skor_total')->nullable();
+            $table->enum('kategori_prioritas', [
+                'Rendah',
+                'Sedang',
+                'Tinggi',
+            ])->nullable();
 
             $table->timestamps();
+
+            // Mencegah data ganda: satu kabupaten/kota hanya boleh sekali per tahun
+            $table->unique(['tahun', 'regency_id']);
         });
     }
 

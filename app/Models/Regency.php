@@ -9,13 +9,18 @@ class Regency extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['province_id', 'name', 'latitude', 'longitude'];
+    protected $fillable = [
+        'province_id',
+        'code',
+        'name'
+    ];
 
     public function province()
     {
         return $this->belongsTo(Province::class);
     }
-        public function inputs()
+
+    public function inputs()
     {
         return $this->hasMany(Input::class);
     }

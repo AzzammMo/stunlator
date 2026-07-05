@@ -6,17 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::create('regencies', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('province_id')->constrained('provinces')->onDelete('cascade');
-            $table->string('name');
-            $table->decimal('latitude', 10, 6)->nullable(); 
-            $table->decimal('longitude', 10, 6)->nullable();
-            $table->timestamps();
-        });
-    }
+public function up(): void
+{
+    Schema::create('regencies', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('province_id')->constrained('provinces')->cascadeOnDelete();
+        $table->string('code')->unique();             // = EMSIFA code
+        $table->string('name');
+        $table->timestamps();
+    });
+}
 
     public function down(): void
     {
